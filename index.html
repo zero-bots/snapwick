@@ -136,7 +136,7 @@
     </div>
 
     <h3>EMA cross example</h3>
-    <p class="sub">The engine's own <code>backtest-ema-cross</code> example gave the same output on 15 and 16 December: 178 orders, 86 positions, win rate 22.1 %, PnL −2,000.33 USDT (−0.20 %), max drawdown 0.24 %.</p>
+    <p class="sub">In that run report (engine <code>a0e400c</code>), the engine's own <code>backtest-ema-cross</code> example gave the same output on 15 and 16 December: 178 orders, 86 positions, win rate 22.1 %, PnL −2,000.33 USDT (−0.20 %), max drawdown 0.24 %.</p>
   </section>
 
   <section id="exchanges" aria-labelledby="ex-h">
@@ -152,7 +152,7 @@
 
   <section id="strategy" aria-labelledby="st-h">
     <h2 id="st-h">Strategy: ATR flush snapback</h2>
-    <p class="sub">Long-only reversal for spot <code>SIM/BTCUSDT</code>, one-minute bars, written as a Bytex v2 strategy document (12 nodes, no custom code). Pull request #474.</p>
+    <p class="sub">Long-only reversal for spot <code>SIM/BTCUSDT</code>, one-minute bars, written as a Bytex v2 strategy document (12 nodes, no custom code). Pull request #474. The backtest below was re-run on BYTEX Engine 1.0.1 (<code>main</code> at <code>0cc833d</code>) on 24 December 2026.</p>
     <div class="two">
       <div class="card">
         <h3 style="margin-top:0">Rules</h3>
@@ -215,14 +215,14 @@
       </div>
       <div class="card">
         <h3 style="margin-top:0">Deeper flush, fewer trades</h3>
-        <p class="sub" style="margin-bottom:12px">Same data, one parameter changed at a time (from the PR's README):</p>
+        <p class="sub" style="margin-bottom:12px">Same data and engine (1.0.1), one parameter changed at a time (from the PR's README):</p>
         <div class="tablewrap">
           <table>
             <thead><tr><th><code>flushAtr</code></th><th class="num">Positions</th><th class="num">Win rate</th><th class="num">Net PnL</th></tr></thead>
             <tbody>
-              <tr><td>2 (default)</td><td class="num">17</td><td class="num">41.2 %</td><td class="num neg">−135.69</td></tr>
-              <tr><td>2.5</td><td class="num">5</td><td class="num">60.0 %</td><td class="num neg">−8.93</td></tr>
-              <tr><td>3</td><td class="num">2</td><td class="num">50.0 %</td><td class="num neg">−16.52</td></tr>
+              <tr><td>2 (default)</td><td class="num">17</td><td class="num">29.4 %</td><td class="num neg">−169.57</td></tr>
+              <tr><td>2.5</td><td class="num">5</td><td class="num">60.0 %</td><td class="num neg">−2.29</td></tr>
+              <tr><td>3</td><td class="num">2</td><td class="num">50.0 %</td><td class="num neg">−17.41</td></tr>
               <tr><td>4</td><td class="num">0</td><td class="num">–</td><td class="num">0.00</td></tr>
             </tbody>
           </table>
@@ -245,9 +245,12 @@
 
   <section id="reproduce" aria-labelledby="re-h">
     <h2 id="re-h">Reproduce it</h2>
-    <p class="sub">.NET SDK 10.0.405. Engine <code>a0e400c</code> plus the strategy commit <code>5e43bbc</code> on <a href="https://github.com/zero-bots/bytex/tree/zero-bots-atr-flush-snapback">zero-bots/bytex</a>. The sample generator's default seed is 7. Two runs give byte-identical CSVs; the SHA-256 of ours are listed below.</p>
-<pre><code>git clone -b zero-bots-atr-flush-snapback https://github.com/zero-bots/bytex
+    <p class="sub">.NET SDK 10.0.405. BYTEX Engine 1.0.1 (<code>main</code> at <code>0cc833d</code>) plus the strategy folder from commit <code>3e26cfc</code> on <a href="https://github.com/zero-bots/bytex/tree/zero-bots-atr-flush-snapback">zero-bots/bytex</a>. The sample generator's default seed is 7. Two runs give byte-identical CSVs; the SHA-256 of ours are listed below.</p>
+<pre><code>git clone https://github.com/BYTEX-TRADE/bytex
 cd bytex
+git checkout 0cc833d
+git fetch https://github.com/zero-bots/bytex zero-bots-atr-flush-snapback
+git checkout FETCH_HEAD -- examples/community/zero-bots-atr-flush-snapback
 dotnet build
 dotnet run --project examples/Bytex.Examples -- write-sample-catalog ./catalog 5000
 dotnet run --project src/Bytex.Cli -- documents validate --document examples/community/zero-bots-atr-flush-snapback/strategy.json
