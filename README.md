@@ -2,7 +2,7 @@
 
 Website for the ATR flush snapback strategy, a community entry for the open-source [Bytex engine](https://github.com/BYTEX-TRADE/bytex): <https://bytex.zerobots.network>
 
-Previously called Bytex Lab. The address and the pull request are the same.
+Previously called Bytex Lab. The web address and the pull request are the same.
 
 - **Replay.** The strategy's trades on real BTCUSDT 4-hour prices.
 - **Lab.** Nine sliders, four coins and five periods. Each change re-runs the history in the browser. Compare two versions, share a link, or export `strategy.json`. A 60-second guide points at each part.
